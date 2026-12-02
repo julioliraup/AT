@@ -1,0 +1,41 @@
+{
+  "sid": 6046740,
+  "url_path": "/login",
+  "url_base": "cashapp-secures.io",
+  "msg": "AT related malicious URL (cashapp-secures.io/login)",
+  "protocol": "http",
+  "classtype": "social-engineering",
+  "rev": 1,
+  "action": "alert",
+  "severity": "high",
+  "risk_score": 85,
+  "references": [
+    "openphish.com",
+    "julioliraup.github.io/AT/signature.html?sid=6046740"
+  ],
+  "intel": {
+    "virustotal": null,
+    "urlhaus": null,
+    "shodan": null,
+    "ipinfo": {
+      "ip": "47.251.191.241",
+      "city": "Los Angeles",
+      "region": "California",
+      "country": "US",
+      "loc": "34.0522,-118.2437",
+      "org": "AS45102 Alibaba (US) Technology Co., Ltd.",
+      "postal": "90013",
+      "timezone": "America/Los_Angeles",
+      "readme": "https://ipinfo.io/missingauth"
+    },
+    "alienvault": null,
+    "phishdestroy": null
+  },
+  "rule_raw": "alert http $HOME_NET any -> any any (msg:\"AT related malicious URL (cashapp-secures.io/login)\"; flow:established,to_server; http.uri; content:\"/login\"; startswith; fast_pattern; http.host; content:\"cashapp-secures.io\"; endswith; reference:url,openphish.com; reference:url,julioliraup.github.io/AT/signature.html?sid=6046740; classtype:social-engineering; sid:6046740; rev:1; metadata: signature_severity Major, created_et 2026_12_01;)",
+  "updated_at": "2026-12-02T10:43:09.967119+00:00",
+  "probe": {
+    "dns": "47.251.191.241",
+    "whois": true,
+    "status": "active"
+  }
+}
