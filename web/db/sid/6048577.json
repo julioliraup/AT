@@ -1,0 +1,93 @@
+{
+  "sid": 6048577,
+  "url_path": "/",
+  "url_base": "bytrade.finance",
+  "msg": "AT related malicious URL (bytrade.finance/)",
+  "protocol": "http",
+  "classtype": "social-engineering",
+  "rev": 1,
+  "action": "alert",
+  "severity": "high",
+  "risk_score": 85,
+  "references": [
+    "openphish.com",
+    "julioliraup.github.io/AT/signature.html?sid=6048577"
+  ],
+  "intel": {
+    "virustotal": null,
+    "urlhaus": null,
+    "shodan": null,
+    "ipinfo": {
+      "ip": "104.21.78.177",
+      "city": "San Francisco",
+      "region": "California",
+      "country": "US",
+      "loc": "37.7621,-122.3971",
+      "org": "AS13335 Cloudflare, Inc.",
+      "postal": "94107",
+      "timezone": "America/Los_Angeles",
+      "readme": "https://ipinfo.io/missingauth",
+      "anycast": true
+    },
+    "alienvault": {
+      "url": "http://bytrade.finance/",
+      "domain": "bytrade.finance",
+      "url_count": 1,
+      "city_data": true,
+      "deep_analysis": true,
+      "has_file_analysis": false,
+      "tlp": "WHITE",
+      "ip": "104.21.78.177",
+      "http_code": 403,
+      "http_response": {
+        "server": "cloudflare",
+        "content_type": "text/html; charset=utf-8",
+        "cf_ray": "a657801d7bdb5d68-PDX",
+        "cf_cache_status": null,
+        "alt_svc": null
+      },
+      "city": null,
+      "region": null,
+      "country_name": null,
+      "country_code": null,
+      "continent_code": null,
+      "latitude": null,
+      "longitude": null,
+      "flag": null,
+      "filetype": "text/html",
+      "filemagic": "HTML document, ASCII text, with very long lines (396)",
+      "sha256": "f62e3743537668772ff7c4204cca362c8d759947c1ab93d8797ec732197f25ae",
+      "md5": "b916530b4694a7316cecffc02236e3f8",
+      "cert": {
+        "subject_cn": "bytrade.finance",
+        "subject_alt_names": [
+          "*.bytrade.finance",
+          "bytrade.finance"
+        ],
+        "issuer_cn": "YE2",
+        "issuer_org": "Let's Encrypt",
+        "issuer_country": "US",
+        "not_valid_before": "2026-11-22T05:41:01+00:00",
+        "not_valid_after": "2027-02-20T05:41:00+00:00",
+        "is_expired": false,
+        "is_self_signed": "no",
+        "signature_algorithm": "sha384_ecdsa",
+        "x509_version": "v3",
+        "serial_number": "597497276098302544022237810044653147826297",
+        "fingerprint_sha1": "62 A0 25 03 7F 38 D7 AF 72 AF 95 04 F5 EB 94 7D 02 10 04 7D",
+        "fingerprint_sha256": "91 AD 34 25 93 5B 33 1B 65 56 26 E2 66 00 70 0B 7C 64 C4 2F E3 61 8F 96 C8 E2 75 EE F8 74 BF A2"
+      },
+      "safebrowsing": [],
+      "first_seen": "2026-12-06T01:16:00",
+      "first_seen_secs": 1796519760.0
+    },
+    "phishdestroy": null
+  },
+  "rule_raw": "alert http $HOME_NET any -> any any (msg:\"AT related malicious URL (bytrade.finance/)\"; flow:established,to_server; http.uri; content:\"/\"; startswith; fast_pattern; http.host; content:\"bytrade.finance\"; endswith; reference:url,openphish.com; reference:url,julioliraup.github.io/AT/signature.html?sid=6048577; classtype:social-engineering; sid:6048577; rev:1; metadata: signature_severity Major, created_et 2026_12_06;)",
+  "updated_at": "2026-12-06T03:38:46.445371+00:00",
+  "probe": {
+    "dns": "104.21.78.177",
+    "whois": true,
+    "status": "active"
+  }
+}
