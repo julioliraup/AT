@@ -1,0 +1,91 @@
+{
+  "sid": 6052018,
+  "url_path": "/",
+  "url_base": "ceropose.help",
+  "msg": "AT related malicious URL (ceropose.help/)",
+  "protocol": "http",
+  "classtype": "social-engineering",
+  "rev": 1,
+  "action": "alert",
+  "severity": "high",
+  "risk_score": 85,
+  "references": [
+    "openphish.com",
+    "julioliraup.github.io/AT/signature.html?sid=6052018"
+  ],
+  "intel": {
+    "virustotal": null,
+    "urlhaus": null,
+    "shodan": null,
+    "ipinfo": {
+      "ip": "161.120.175.240",
+      "city": "Singapore",
+      "region": "Singapore",
+      "country": "SG",
+      "loc": "1.2897,103.8501",
+      "org": "AS132203 Tencent Building, Kejizhongyi Avenue",
+      "postal": "018989",
+      "timezone": "Asia/Singapore",
+      "readme": "https://ipinfo.io/missingauth"
+    },
+    "alienvault": {
+      "url": "http://ceropose.help/",
+      "domain": "ceropose.help",
+      "url_count": 1,
+      "city_data": true,
+      "deep_analysis": true,
+      "has_file_analysis": false,
+      "tlp": "WHITE",
+      "ip": "161.120.175.240",
+      "http_code": 200,
+      "http_response": {
+        "server": "workerman",
+        "content_type": "text/html;charset=utf-8",
+        "cf_ray": null,
+        "cf_cache_status": null,
+        "alt_svc": null
+      },
+      "city": null,
+      "region": null,
+      "country_name": null,
+      "country_code": null,
+      "continent_code": null,
+      "latitude": null,
+      "longitude": null,
+      "flag": null,
+      "filetype": "text/html",
+      "filemagic": "HTML document, Unicode text, UTF-8 text, with very long lines (5108)",
+      "sha256": "0689b1e29990879805c62b39772b730cbb541e6030d066c2813a86d116fe7cf1",
+      "md5": "9779c3f677fada6faf2956df92c0612e",
+      "cert": {
+        "subject_cn": "ceropose.help",
+        "subject_alt_names": [
+          "ceropose.help"
+        ],
+        "issuer_cn": "YE2",
+        "issuer_org": "Let's Encrypt",
+        "issuer_country": "US",
+        "not_valid_before": "2026-12-06T16:41:20+00:00",
+        "not_valid_after": "2027-03-06T16:41:19+00:00",
+        "is_expired": false,
+        "is_self_signed": "no",
+        "signature_algorithm": "sha384_ecdsa",
+        "x509_version": "v3",
+        "serial_number": "480378540475849789603561287029233119153126",
+        "fingerprint_sha1": "00 69 E2 DB E0 FE 9B 41 A8 C0 69 91 3F 08 49 85 B1 AD D7 D9",
+        "fingerprint_sha256": "1B BF 41 FC 51 07 4D D4 DC 04 80 1C 5A 12 3D A5 0E 61 6C 5A 86 E6 1E B3 13 6C 19 5A 35 34 C3 69"
+      },
+      "safebrowsing": [],
+      "first_seen": "2026-12-16T01:11:34",
+      "first_seen_secs": 1797383494.0
+    },
+    "phishdestroy": null
+  },
+  "rule_raw": "alert http $HOME_NET any -> any any (msg:\"AT related malicious URL (ceropose.help/)\"; flow:established,to_server; http.uri; content:\"/\"; startswith; fast_pattern; http.host; content:\"ceropose.help\"; endswith; reference:url,openphish.com; reference:url,julioliraup.github.io/AT/signature.html?sid=6052018; classtype:social-engineering; sid:6052018; rev:1; metadata: signature_severity Major, created_et 2026_12_16;)",
+  "updated_at": "2026-12-16T14:37:24.698855+00:00",
+  "probe": {
+    "dns": "161.120.175.240",
+    "whois": true,
+    "status": "active"
+  }
+}
