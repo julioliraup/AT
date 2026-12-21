@@ -1,0 +1,92 @@
+{
+  "sid": 6054570,
+  "url_path": "/",
+  "url_base": "secured-voting.com",
+  "msg": "AT related malicious URL (secured-voting.com/)",
+  "protocol": "http",
+  "classtype": "social-engineering",
+  "rev": 1,
+  "action": "alert",
+  "severity": "high",
+  "risk_score": 85,
+  "references": [
+    "openphish.com",
+    "julioliraup.github.io/AT/signature.html?sid=6054570"
+  ],
+  "intel": {
+    "virustotal": null,
+    "urlhaus": null,
+    "shodan": null,
+    "ipinfo": {
+      "ip": "199.217.99.55",
+      "city": "Amsterdam",
+      "region": "North Holland",
+      "country": "NL",
+      "loc": "52.3740,4.8897",
+      "org": "AS399629 BL Networks",
+      "postal": "1012",
+      "timezone": "Europe/Amsterdam",
+      "readme": "https://ipinfo.io/missingauth"
+    },
+    "alienvault": {
+      "url": "http://secured-voting.com/",
+      "domain": "secured-voting.com",
+      "url_count": 1,
+      "city_data": false,
+      "deep_analysis": true,
+      "has_file_analysis": false,
+      "tlp": "WHITE",
+      "ip": "199.217.99.55",
+      "http_code": 200,
+      "http_response": {
+        "server": "nginx/1.28.3",
+        "content_type": "text/html",
+        "cf_ray": null,
+        "cf_cache_status": null,
+        "alt_svc": null
+      },
+      "city": null,
+      "region": null,
+      "country_name": null,
+      "country_code": null,
+      "continent_code": null,
+      "latitude": null,
+      "longitude": null,
+      "flag": null,
+      "filetype": "text/html",
+      "filemagic": "HTML document, Unicode text, UTF-8 text",
+      "sha256": "8a85224e8db72e13c651a7e34f8cc4a9bcbd492b1e1e54cf9f12bef2eabcc39e",
+      "md5": "d947dd946b4dfba90bdb95f9382200a8",
+      "cert": {
+        "subject_cn": "secured-voting.com",
+        "subject_alt_names": [
+          "*.secured-voting.com",
+          "secured-voting.com"
+        ],
+        "issuer_cn": "YE2",
+        "issuer_org": "Let's Encrypt",
+        "issuer_country": "US",
+        "not_valid_before": "2026-12-20T06:29:34+00:00",
+        "not_valid_after": "2027-03-20T06:29:33+00:00",
+        "is_expired": false,
+        "is_self_signed": "no",
+        "signature_algorithm": "sha384_ecdsa",
+        "x509_version": "v3",
+        "serial_number": "454794274391079712404807001406886355736694",
+        "fingerprint_sha1": "60 22 DA 87 E4 68 71 7F 0F B8 87 25 7D 39 DA 47 EB 8F 37 22",
+        "fingerprint_sha256": "CC 0C 4E 5F BD 86 3E 4F 7C 75 36 B5 E4 9C 3D ED 34 08 5C E5 C8 87 21 9F 94 08 35 12 C1 97 EB 4E"
+      },
+      "safebrowsing": [],
+      "first_seen": "2026-12-21T01:11:49",
+      "first_seen_secs": 1797815509.0
+    },
+    "phishdestroy": null
+  },
+  "rule_raw": "alert http $HOME_NET any -> any any (msg:\"AT related malicious URL (secured-voting.com/)\"; flow:established,to_server; http.uri; content:\"/\"; startswith; fast_pattern; http.host; content:\"secured-voting.com\"; endswith; reference:url,openphish.com; reference:url,julioliraup.github.io/AT/signature.html?sid=6054570; classtype:social-engineering; sid:6054570; rev:1; metadata: signature_severity Major, created_et 2026_12_21;)",
+  "updated_at": "2026-12-21T09:47:27.880366+00:00",
+  "probe": {
+    "dns": "199.217.99.55",
+    "whois": true,
+    "status": "active"
+  }
+}
